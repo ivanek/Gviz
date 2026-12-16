@@ -6,7 +6,7 @@ NULL
 #' BiomartGeneRegionTrack class (defunct constructor)
 #'
 #' The `BiomartGeneRegionTrack()` constructor is defunct: it fetched gene
-#' models from the Ensembl BioMart service, which has been retired. Build a
+#' models from the Ensembl BioMart service, which is being retired. Build a
 #' [`GeneRegionTrack`][GeneRegionTrack-class] from a `TxDb` or `EnsDb` object
 #' instead, for example from an Ensembl GTF file via
 #' `txdbmaker::makeTxDbFromGFF()` or from an `EnsDb` provided by

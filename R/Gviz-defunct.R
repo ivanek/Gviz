@@ -7,6 +7,6 @@
 #' @description These functions are defunct and no longer available.
 #' ## Defunct functions are:
 #'
-#' * `BiomartGeneRegionTrack()`: Ensembl BioMart has been retired; use
+#' * `BiomartGeneRegionTrack()`: Ensembl BioMart is being retired; use
 #'   [`GeneRegionTrack()`][GeneRegionTrack-class] with a `TxDb` or `EnsDb`.
 NULL

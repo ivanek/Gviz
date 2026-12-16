@@ -16,7 +16,7 @@ The constructor function always signals a defunct error.
 }
 \description{
 The \code{BiomartGeneRegionTrack()} constructor is defunct: it fetched gene
-models from the Ensembl BioMart service, which has been retired. Build a
+models from the Ensembl BioMart service, which is being retired. Build a
 \code{\link[=GeneRegionTrack-class]{GeneRegionTrack}} from a \code{TxDb} or \code{EnsDb} object
 instead, for example from an Ensembl GTF file via
 \code{txdbmaker::makeTxDbFromGFF()} or from an \code{EnsDb} provided by
