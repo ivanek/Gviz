@@ -101,15 +101,6 @@ addParTable <- function(xtabDetails, class,
 
 ## hasUcscConnection <- !is(try(rtracklayer::browserSession(), silent=TRUE), "try-error")
 hasUcscConnection <- FALSE
-## oto <- options(timeout=5)
-hasBiomartConnection <- FALSE
-## hasBiomartConnection <- (!is(try(download.file("http://www.biomart.org", tempfile(), quiet=TRUE)), "try-error") &&
-##                          !is(try(biomaRt::listMarts(), silent=TRUE), "try-error"))
-## options(timeout=oto)
-
-## ## clear BiomaRt cache
-## biomaRt::biomartCacheClear()
-
 ## ## Uncommenting this helps when the UCSC server has a hickup but still lets you connect:
 ## hasUcscConnection <- !is(try(rtracklayer::browserSession(), silent=TRUE), "try-error") && 
 ##   !is(try(IdeogramTrack(genome="hg38", chromosome=7), silent=TRUE), "try-error")
@@ -1771,69 +1762,40 @@ addParTable(xtabDetails,"GeneRegionTrack", out_type = out_type)
 
 ## BiomartGeneRegionTrack
 
-As seen before it can be very useful to quickly download gene
-annotation information from an online repository rather than having to
-construct it each time from scratch. To this end, the `r Biocpkg("Gviz")` package
-also defines the `BiomartGeneRegionTrack` class, which directly
-extends `GeneRegionTrack` but provides a direct interface to
-the ENSEMBL Biomart service (yet another interface to the UCSC data
-base content is highlighted in one of the next sections). Rather than
-providing all the bits and pieces for the full gene model, we just
-enter a genome, chromosome and a start and end position on this
-chromosome, and the constructor function
-`BiomartGeneRegionTrack` will automatically contact ENSEMBL,
-fetch the necessary information and build the gene model on the
-fly. Please note that you will need an internet connection for this to
-work, and that contacting Biomart can take a significant amount of
-time depending on usage and network traffic. Hence the results are
-almost never going to be returned instantaneously.
+Earlier versions of `r Biocpkg("Gviz")` provided the `BiomartGeneRegionTrack`
+class to fetch gene models on the fly from the Ensembl BioMart service. Ensembl
+BioMart has been retired, and the `BiomartGeneRegionTrack` constructor is now
+defunct. To plot Ensembl gene models, build a `GeneRegionTrack` from a `TxDb`
+or an `EnsDb` object as described in the previous sections, for instance from
+an Ensembl GTF file downloaded from <https://ftp.ensembl.org/pub/> or from an
+`EnsDb` available in `r Biocpkg("AnnotationHub")`.
 
-NOTE: `r Biocpkg("Gviz")` tries hard to automatically set up the necessary connection to
-the Biomart service to retrieve the relevant data. Sometimes however
-it can be advantageous to fully control the Biomart connector, for
-instance when trying to retrieve data from an archived Ensembl version
-(by default, `r Biocpkg("biomaRt")` will always link to the most recent
-version). To that end, the `biomart` parameter can be used to
-supply a `biomaRt` object. Please note that a data set has to
-be selected in that object. In the example code below, the older version of human genome assembly (hg38) and matching Biomart version are used.
-
-```{r BiomartGeneRegionTrackShow, eval=FALSE}
-library(biomaRt)
-bm <- useEnsembl(
-  biomart = "ENSEMBL_MART_ENSEMBL", 
-  dataset = "hsapiens_gene_ensembl"
-)
-biomTrack <- BiomartGeneRegionTrack(chromosome = "chr7", 
-                                    start = 20.75e6, end = 21e6,
-                                    name = "ENSEMBL", biomart = bm)
-plotTracks(biomTrack)
+```{r ensemblGtfTrack, eval=FALSE}
+library(txdbmaker)
+txdb <- makeTxDbFromGFF(
+  "https://ftp.ensembl.org/pub/release-115/gtf/homo_sapiens/Homo_sapiens.GRCh38.115.gtf.gz",
+  format = "gtf")
+seqlevelsStyle(txdb) <- "UCSC"
+ensTrack <- GeneRegionTrack(txdb, chromosome = "chr7", 
+                            start = 20.75e6, end = 21e6, name = "ENSEMBL")
+plotTracks(ensTrack)
 ```
-```{r BiomartGeneRegionTrackDo, echo=FALSE, results='hide', fig.width=7.5, fig.height=1.25}
-library(biomaRt)
-if(hasBiomartConnection) {
-  bm <- useEnsembl(
-  biomart = "ENSEMBL_MART_ENSEMBL", 
-  dataset = "hsapiens_gene_ensembl"
-  )
-  biomTrack <- BiomartGeneRegionTrack(
-    chromosome = "chr7", 
-    start = 20.75e6, end = 21e6,
-    name = "ENSEMBL", biomart = bm)
-} else {
-    data(biomTrack)
-}
+
+The package still contains a few pre-built example tracks of class
+`BiomartGeneRegionTrack`. They are regular `GeneRegionTrack` objects
+with a default color coding for the Ensembl gene biotypes stored in the
+`feature` column.
+
+```{r biotypeTrack, fig.width=7.5, fig.height=1.25}
+data(biomTrack)
 plotTracks(biomTrack)
 ```
 
-You may have noticed in the above plot that the track includes
-`feature` information which is displayed by the different feature
-colors and box sizes. This information has been automatically
-extracted from Biomart and the respective color coding is part of the
-class' definition. We can highlight the feature classes even more by
+We can highlight the feature classes even more by
 using similarly colored bars to connect the grouped elements and by
 dropping the bounding boxes around the individual exon models.
 
-```{r BiomartGeneRegionTrackCol, fig.width=7.5, fig.height=1.25}
+```{r biotypeTrackCol, fig.width=7.5, fig.height=1.25}
 plotTracks(biomTrack, col.line = NULL, col = NULL)
 ```
 
@@ -1845,131 +1807,15 @@ display parameter. It takes a value between 0 and 1 that controls
 which fraction of the available vertical space on a stacking line
 should be used to draw the feature glyphs.
 
-```{r BiomartGeneRegionTrackHeight, fig.width=7.5, fig.height=1.25}
+```{r biotypeTrackHeight, fig.width=7.5, fig.height=1.25}
 plotTracks(biomTrack, col.line = NULL, col = NULL, stackHeight = 0.3)
 ```
 
-The `filter` argument to the
-`BiomartGeneRegionTrack` constructor can be used to pass on
-arbitrary additional filters to the Biomart query. We could for
-instance limit the returned gene models to RefSeq models only. Please
-see the documentation in the `r Biocpkg("biomaRt")` package for details.
+The following table shows the feature types for which the
+`BiomartGeneRegionTrack` class defines default colors. The same colors
+can be set as display parameters on any `GeneRegionTrack`.
 
-
-```{r BiomartGeneRegionTrackFilterShow, eval=FALSE}
-bm <- useEnsembl(
-  biomart = "ENSEMBL_MART_ENSEMBL", 
-  dataset = "hsapiens_gene_ensembl"
-)
-biomTrack <- BiomartGeneRegionTrack(chromosome = chr, 
-                                    start = 20e6, end = 21e6,
-                                    name = "ENSEMBL", 
-                                    filter = list(with_refseq_mrna=TRUE), 
-                                    biomart = bm)
-plotTracks(biomTrack, col.line = NULL, col = NULL, stackHeight = 0.3)
-```
-```{r BiomartGeneRegionTrackFilterDo, fig.width=7.5, fig.height=1.25, echo=FALSE, results='hide'}
-if(hasBiomartConnection) {
-  bm <- useEnsembl(
-    biomart = "ENSEMBL_MART_ENSEMBL",
-    dataset = "hsapiens_gene_ensembl"
-  )
-  biomTrack <- BiomartGeneRegionTrack(chromosome = chr, 
-                                      start = 20e6, end = 21e6,
-                                      name = "ENSEMBL",
-                                      filter = list(with_refseq_mrna=TRUE), 
-                                      biomart = bm)
-  plotTracks(biomTrack, col.line = NULL, col = NULL, stackHeight = 0.3)
-} else {
-  data(biomTrack)
-  plotTracks(biomTrack, col.line = NULL, col = NULL, stackHeight = 0.3)
-}
-```
-
-Sometimes it can be more convenient to get a model for a particular
-gene rather than defining a genomic range. One could use the filter
-mechanisms as described before for this purpose, however the
-`BiomartGeneRegionTrack` implements a more generic way. By
-providing the gene symbol as the `symbol` argument, the track
-will be initialized around the locus for this gene, if it can be
-found. Alternatively, one can provide the Ensembl transcript or gene id
-via the  `transcript` or `gene` arguments, or an Entrez id via
-the `entrez` argument. In all of these cases the constructor
-will also fetch models for other genes that overlap the same
-region. If that is not desired one needs to provide an explicit
-Biomart filter.
-
-```{r BiomartGeneRegionTrackSymbolShow, eval=FALSE}
-bm <- useEnsembl(
-  biomart = "ENSEMBL_MART_ENSEMBL",
-  dataset = "hsapiens_gene_ensembl"
-)
-biomTrack <- BiomartGeneRegionTrack(name = "ENSEMBL", 
-                                    symbol = "ABCB5", 
-                                    biomart = bm)
-plotTracks(biomTrack, transcriptAnnotation = "symbol")
-```
-```{r BiomartGeneRegionTrackSymbolDo, fig.width=7.5, fig.height=1.25, echo=FALSE, results='hide'}
-if(hasBiomartConnection) {
-bm <- useEnsembl(
-  biomart = "ENSEMBL_MART_ENSEMBL",
-  dataset = "hsapiens_gene_ensembl"
-)
-biomTrack <- BiomartGeneRegionTrack(name = "ENSEMBL", 
-                                    symbol = "ABCB5", 
-                                    biomart = bm)
-} else {
-    ranges(biomTrack) <- ranges(biomTrack)[symbol(biomTrack) == "ABCB5"]
-}
-plotTracks(biomTrack, transcriptAnnotation="symbol")
-```
-
-<!--
-### Using custom biomaRt objects for BiomartGeneRegionTracks
-`r Biocpkg("Gviz")` tries hard to automatically set up the necessary connection to
-the Biomart service to retrieve the relevant data. Sometimes however
-it can be advantageous to fully control the Biomart connector, for
-instance when trying to retrieve data from an archived Ensembl version
-(by default, `r Biocpkg("biomaRt")` will always link to the most recent
-version). To that end, the `biomart` parameter can be used to
-supply a `biomaRt` object. Please note that a data set has to
-be selected in that object. A second prerequisite for this to work is
-that `r Biocpkg("Gviz")` is able to guess which of the values that are queried
-from the Ensembl data base represent which track feature. If there
-were no changes in the schema of Ensembl, or if the schema for all
-marts was similar this would not be an issue, but that is not the
-case. In the following example we show how to fetch data for the same
-region from the older version Ensembl version 47. The internal
-`.getBMFeatureMap` is helpful to set up the feature mapping
-which is necessary because Ensembl used to call the gene symbol field
-`external_gene_id` in that release.
-
-```{r BiomartGeneRegionTrackCustom, fig.width=7.5, fig.height=1.25, eval=FALSE, echo=FALSE}
-library(biomaRt)
-bm <- useEnsembl(host="dec2012.archive.ensembl.org", biomart="ENSEMBL_MART_ENSEMBL",
-              dataset="hsapiens_gene_ensembl")
-fm <- Gviz:::.getBMFeatureMap()
-fm[["symbol"]] <- "external_gene_id"
-biomTrack <- BiomartGeneRegionTrack(genome="hg38", chromosome="chr7", start=20e6, end=21e6,name="ENSEMBL",
-                                    featureMap=fm, biomart=bm)
-plotTracks(biomTrack, col.line=NULL, col=NULL, stackHeight=0.3)
-```
--->
-
-### Display parameters for BiomartGeneRegionTrack objects
-
-For a complete listing of all the available display parameters please
-see the table above in the previous `GeneRegionTrack` section
-or the man page of the `BiomartGeneRegionTrack` class by typing
-in `?BiomartGeneRegionTrack` on the `R` command line.
-
-As mentioned above, one additional benefit when fetching the data
-through Biomart is that we also receive some information about the
-annotation feature types, which is automatically used for the color
-coding of the track. The following table shows the available feature
-types.
-
-```{r BiomartGeneRegionTrackClassTable, echo=FALSE, results='asis'}
+```{r biotypeTrackClassTable, echo=FALSE, results='asis'}
 addInfo <- t(data.frame(displayPars(biomTrack, names(details[["BiomartGeneRegionTrack"]]))))
 colnames(addInfo) <- "Color"
 addParTable(xtabDetails,"BiomartGeneRegionTrack", add=addInfo, out_type = out_type)
@@ -2279,8 +2125,8 @@ discussed in the class' documentation. For this demonstration let's use
 a small `BAM` file for which paired NGS reads have been mapped to
 an extract of the human hg38 genome. The data originate from an RNASeq
 experiment, and the alignments have been performed using the
-`STAR` aligner allowing for gaps. We also download some gene
-annotation data for that region from Biomart.
+`STAR` aligner allowing for gaps. We also load some pre-built gene
+annotation data for that region.
 
 Again, creating the `AlignmentsTrack` object is as simple as
 calling the constructor function of the same name. We set the
@@ -2307,10 +2153,7 @@ ato <- 3160000
 alTrack <- AlignmentsTrack(
   system.file(package = "Gviz", "extdata", "gapped.bam"),
   isPaired = TRUE)
-bmt <- BiomartGeneRegionTrack(chromosome = "chr12",
-                              start = afrom, end = ato,
-                              filter = list(with_refseq_mrna = TRUE),
-                              stacking = "dense", biomart = bm)
+data(alTrackGenes)
 ```
 
 We can create a first plot of our read alignments data from a birds

@@ -736,8 +736,7 @@ details <- list(
         "tRNA_pseudogene" = "Character or integer scalar. Fill color for annotation objects of type 'tRNA_pseudogene'.",
         "utr3" = "Character or integer scalar. Fill color for annotation objects of type 'utr3'.",
         "utr5" = "Character or integer scalar. Fill color for annotation objects of type 'utr5'.",
-        "V_segment" = "Character or integer scalar. Fill color for annotation objects of type 'V_segment'.",
-        "verbose" = "Logical scalar. Report data loading events from Bioamart or retrieval from cache."
+        "V_segment" = "Character or integer scalar. Fill color for annotation objects of type 'V_segment'."
     ),
     SequenceTrack = c(
         add53 = "Logical scalar. Add a direction indicator.",
@@ -825,7 +824,6 @@ updateDocumentation <- function(outdir = "~/Rpacks/Gviz/man") {
     library(rtracklayer)
     library(GenomicRanges)
     library(lattice)
-    library(biomaRt)
     library(RColorBrewer)
     library(Biobase)
     library(grid)

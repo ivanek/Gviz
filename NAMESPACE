@@ -132,7 +132,6 @@ importClassesFrom(Biostrings,DNAStringSet)
 importClassesFrom(Biostrings,RNAString)
 importClassesFrom(Biostrings,RNAStringSet)
 importClassesFrom(GenomicFeatures,TxDb)
-importClassesFrom(biomaRt,Mart)
 importClassesFrom(ensembldb,EnsDb)
 importClassesFrom(rtracklayer,UCSCData)
 importFrom(BSgenome,bsapply)
@@ -171,20 +170,11 @@ importFrom(Rsamtools,
   scanFa,
   scanFaIndex
 )
-importFrom(biomaRt,
-  getBM,
-  listAttributes,
-  listDatasets,
-  listFilters,
-  useEnsembl,
-  useMart
-)
 importFrom(biovizBase,getBioColor)
 importFrom(cigarillo,
   cigars_as_ranges_along_ref,
   project_sequences
 )
-importFrom(digest,digest)
 importFrom(grDevices,
   boxplot.stats,
   col2rgb,
@@ -228,7 +218,6 @@ importFrom(stats,
 )
 importFrom(utils,
   assignInNamespace,
-  modifyList,
   type.convert,
   write.table
 )

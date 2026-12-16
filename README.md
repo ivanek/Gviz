@@ -40,7 +40,7 @@ Artistic-2.0](https://img.shields.io/badge/License-Artistic%202.0-0298c3.svg)](h
 
 ![Gviz UCSC like screenshot](vignettes/Gviz-example.png)
 
-Genomic data analyses requires integrated visualization of known genomic information and new experimental data. Gviz uses the [biomaRt](https://bioconductor.org/packages/biomaRt/) and the [rtracklayer](https://bioconductor.org/packages/rtracklayer/) packages to perform live annotation queries to [Ensembl](https://www.ensembl.org/) and [UCSC](https://genome.ucsc.edu) and translates this to e.g. gene/transcript structures in viewports of the grid graphics package. This results in genomic information plotted together with your data.
+Genomic data analyses requires integrated visualization of known genomic information and new experimental data. Gviz uses the [rtracklayer](https://bioconductor.org/packages/rtracklayer/) package to perform live annotation queries to [UCSC](https://genome.ucsc.edu) and translates this to e.g. gene/transcript structures in viewports of the grid graphics package. This results in genomic information plotted together with your data.
 
 ## Installation
 

@@ -17,8 +17,7 @@ All track objects that inherit from class
 information is usually passed on to the constructor function (for
 \code{\link[=AnnotationTrack-class]{AnnotationTrack}} via the \code{group} argument and for
 \code{\link[=GeneRegionTrack-class]{GeneRegionTrack}} objects via the \code{exon} argument)
-or automatically downloaded from an online annotation repository
-(\code{\link[=BiomartGeneRegionTrack-class]{BiomartGeneRegionTrack}}). Group membership
+or taken from the annotation source (e.g. a \code{TxDb} or \code{EnsDb}). Group membership
 is specified by a factor vector with as many items as there are annotation
 items in the track (i.e., the value of \code{length(track)}). Upon plotting, the
 grouped annotation features are displayed together and will not be separated
@@ -26,8 +25,6 @@ in the stacking of track items.
 }
 \seealso{
 \link[=AnnotationTrack-class]{AnnotationTrack}
-
-\link[=BiomartGeneRegionTrack-class]{BiomartGeneRegionTrack}
 
 \link[=GeneRegionTrack-class]{GeneRegionTrack}
 }

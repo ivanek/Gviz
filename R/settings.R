@@ -1494,9 +1494,6 @@
 #' \item{`utr5="#FFD58A"`:}{ Character or integer scalar.  Fill color for
 #' annotation objects of type 'utr5'.}
 #'
-#' \item{`verbose=FALSE`:}{ Logical scalar. Report data loading events
-#' from Biomart or retrieval from cache.}
-#'
 #' }
 #'
 #' **_Inherited from class [`GeneRegionTrack`][GeneRegionTrack-class]:_**

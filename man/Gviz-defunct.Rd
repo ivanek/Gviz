@@ -9,7 +9,9 @@ No return value, called for documentation purposes only.
 \description{
 These functions are defunct and no longer available.
 \subsection{Defunct functions are:}{
-
-(none)
+\itemize{
+\item \code{BiomartGeneRegionTrack()}: Ensembl BioMart has been retired; use
+\code{\link[=GeneRegionTrack-class]{GeneRegionTrack()}} with a \code{TxDb} or \code{EnsDb}.
+}
 }
 }
