@@ -172,7 +172,7 @@ BiomartGeneRegionTrack <- function(...) {
         package = "Gviz",
         msg = paste(
             "'BiomartGeneRegionTrack' is defunct because Ensembl BioMart",
-            "has been retired. Use 'GeneRegionTrack()' with a TxDb (e.g.",
+            "is being retired. Use 'GeneRegionTrack()' with a TxDb (e.g.",
             "from 'txdbmaker::makeTxDbFromGFF()' on an Ensembl GTF file)",
             "or an EnsDb (e.g. from AnnotationHub) instead."
         )

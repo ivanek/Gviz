@@ -1764,7 +1764,7 @@ addParTable(xtabDetails,"GeneRegionTrack", out_type = out_type)
 
 Earlier versions of `r Biocpkg("Gviz")` provided the `BiomartGeneRegionTrack`
 class to fetch gene models on the fly from the Ensembl BioMart service. Ensembl
-BioMart has been retired, and the `BiomartGeneRegionTrack` constructor is now
+BioMart is being retired, and the `BiomartGeneRegionTrack` constructor is now
 defunct. To plot Ensembl gene models, build a `GeneRegionTrack` from a `TxDb`
 or an `EnsDb` object as described in the previous sections, for instance from
 an Ensembl GTF file downloaded from <https://ftp.ensembl.org/pub/> or from an
