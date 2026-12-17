@@ -24,7 +24,7 @@ LazyLoad: yes
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends:
-    R (>= 4.6),
+    R (>= 4.7),
     methods,
     S4Vectors,
     IRanges,
