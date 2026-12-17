@@ -55,27 +55,6 @@ check_ucsc <- function() {
     }
 }
 
-hasBiomartConnection <- if (.skipNetworkTests()) {
-    FALSE
-} else {
-    oto <- options(timeout = 5)
-    on.exit(options(oto), add = TRUE)
-    !is(
-        try(
-            download.file("https://www.biomart.org", tempfile(), quiet = TRUE),
-            silent = TRUE
-        ),
-        "try-error"
-    ) &&
-        !is(try(biomaRt::listMarts(), silent = TRUE), "try-error")
-}
-
-check_biomart <- function() {
-    if (!hasBiomartConnection) {
-        skip("Biomart not available")
-    }
-}
-
 ## tmp files ----------------------------------------------------------------
 ## BAM file
 sam <- c(
@@ -178,8 +157,6 @@ geneTrack <- GeneRegionTrack(
     chromosome = "chr7",
     name = "foo"
 )
-## BiomartGeneRegionTrack
-
 ## DetailsAnnotationTrack
 detTrack <- DetailsAnnotationTrack(
     geneDetails,

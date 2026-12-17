@@ -3,177 +3,41 @@
 \docType{class}
 \name{BiomartGeneRegionTrack-class}
 \alias{BiomartGeneRegionTrack-class}
-\alias{initialize,BiomartGeneRegionTrack-method}
 \alias{BiomartGeneRegionTrack}
-\alias{subset,BiomartGeneRegionTrack-method}
-\title{BiomartGeneRegionTrack class and methods}
+\title{BiomartGeneRegionTrack class (defunct constructor)}
 \usage{
-\S4method{initialize}{BiomartGeneRegionTrack}(
-  .Object,
-  start = NULL,
-  end = NULL,
-  biomart,
-  filter = list(),
-  range,
-  genome = NULL,
-  chromosome = NULL,
-  strand = NULL,
-  featureMap = NULL,
-  symbol = NULL,
-  gene = NULL,
-  transcript = NULL,
-  entrez = NULL,
-  ...
-)
-
-BiomartGeneRegionTrack(
-  start = NULL,
-  end = NULL,
-  biomart,
-  chromosome = NULL,
-  strand,
-  genome = NULL,
-  stacking = "squish",
-  filters = list(),
-  featureMap = NULL,
-  name = "BiomartGeneRegionTrack",
-  symbol = NULL,
-  gene = NULL,
-  entrez = NULL,
-  transcript = NULL,
-  ...
-)
-
-\S4method{subset}{BiomartGeneRegionTrack}(x, from, to, chromosome, use.defaults = TRUE, ...)
+BiomartGeneRegionTrack(...)
 }
 \arguments{
-\item{.Object}{The object skeleton passed on by \code{new()} during class
-instantiation, to be filled in by the \code{initialize} method.}
-
-\item{start}{An integer scalar with the genomic start coordinate for the
-gene model range.}
-
-\item{end}{An integer scalar with the genomic end coordinate for the gene
-model range.}
-
-\item{biomart}{An optional \code{\link[biomaRt:Mart-class]{Mart}} object providing
-access to the EBI Biomart webservice. By default the appropriate Ensembl
-data source is selected based on the provided genome and chromosome.}
-
-\item{filter}{A named \code{list} of additional filters to be applied in the
-Biomart query.}
-
-\item{range}{A \code{\link[GenomicRanges:GRanges-class]{GRanges}} object with the
-genomic coordinates of the gene model items.}
-
-\item{genome}{The genome on which the track's ranges are defined. Usually
-this is a valid UCSC genome identifier, however this is not being formally
-checked at this point. If no mapping from genome to Biomart Ensembl data
-source is possible, the \code{biomart} argument needs to be provided by the user.}
-
-\item{chromosome}{The chromosome on which the track's genomic ranges are
-defined. A valid UCSC chromosome identifier. Please note that at this stage
-only syntactic checking takes place, i.e., the argument value needs to be a
-single integer, numeric character or a character of the form \code{chrx}, where
-\code{x} may be any possible string. The user has to make sure that the respective
-chromosome is indeed defined for the track's genome.}
-
-\item{strand}{Character scalar, the strand for which to fetch gene
-information from Biomart. One of \code{+}, \code{-}, or \verb{+-}.}
-
-\item{featureMap}{Named character vector or list to map between the fields
-in the Biomart data base and the features as they are used to construct the
-track. If multiple values are provided in a single list item, the package
-will use the first one that is defined in the selected Biomart.}
-
-\item{symbol, transcript, gene, entrez}{Character vector giving one or several
-gene symbols, Ensembl transcript identifiers, Ensembl gene identifiers, or
-ENTREZ gene identifiers, respectively. The genomic locus of their gene model
-will be fetched from Biomart instead of providing explicit start and end
-coordinates.}
-
-\item{...}{Additional items which will all be interpreted as further
-display parameters. See \code{\link{settings}} and the "Display Parameters"
-section below for details.}
-
-\item{stacking}{The stacking type for overlapping items of the track. One of
-\code{c(hide, dense, squish, pack, full)}. Currently, only hide (do not show the
-track items), squish (make best use of the available space) and dense (no
-stacking at all) are implemented.}
-
-\item{filters}{A list of additional filters to be applied in the Biomart
-query. See \code{\link[biomaRt:getBM]{biomaRt::getBM()}} for details.}
-
-\item{name}{Character scalar of the track's name used in the title panel
-when plotting.}
-
-\item{x}{A valid track object class name, or the object itself, in which
-case the class is derived directly from it.}
-
-\item{from, to}{Numeric scalar, giving the range of genomic coordinates to
-limit the tracks in. Note that \code{from} cannot be larger than \code{to}.}
-
-\item{use.defaults}{\code{logical}. Derive the subsetting range from the track's
-own defaults rather than using \code{from} and \code{to} verbatim.}
+\item{...}{Ignored.}
 }
 \value{
-The return value of the constructor function is a new object of class
-\code{BiomartGeneRegionTrack}.
+The constructor function always signals a defunct error.
 }
 \description{
-A class to hold gene model data for a genomic region fetched dynamically
-from EBI's Biomart Ensembl data source.
+The \code{BiomartGeneRegionTrack()} constructor is defunct: it fetched gene
+models from the Ensembl BioMart service, which is being retired. Build a
+\code{\link[=GeneRegionTrack-class]{GeneRegionTrack}} from a \code{TxDb} or \code{EnsDb} object
+instead, for example from an Ensembl GTF file via
+\code{txdbmaker::makeTxDbFromGFF()} or from an \code{EnsDb} provided by
+\code{AnnotationHub} (see the \code{ensembldb} package).
 }
 \details{
-A track containing all gene models in a particular region as fetched from
-EBI's Biomart service. Usually the user does not have to take care of the
-Biomart connection, which will be established automatically based on the
-provided genome and chromosome information. However, for full flexibility a
-valid \code{\link[biomaRt:Mart-class]{Mart}} object may be passed on to the
-constructor. Please note that this assumes a connection to one of the Ensembl
-gene data sources, mapping the available query data back to the internal
-object slots.
+The \code{BiomartGeneRegionTrack} class itself is kept, without the former
+\code{biomart} and \code{filter} slots, so that existing objects such as the example
+data sets can still be loaded and plotted. It is a plain
+\code{\link[=GeneRegionTrack-class]{GeneRegionTrack}} with default fill colors for
+the Ensembl gene biotypes.
 }
 \section{Functions}{
 \itemize{
-\item \code{initialize(BiomartGeneRegionTrack)}: Initialize display parameters and
-translate the various id/filter arguments (\code{symbol}, \code{gene}, \code{transcript},
-\code{entrez}, \code{filter}) into the internal biomaRt query filters before
-deferring to the \code{\link[=GeneRegionTrack-class]{GeneRegionTrack}} initializer.
-
-\item \code{BiomartGeneRegionTrack()}: Constructor function for
-\code{BiomartGeneRegionTrack-class}.
-
-\item \code{subset(BiomartGeneRegionTrack)}: subset a \code{BiomartGeneRegionTrack}
-by coordinates and sort if necessary.
+\item \code{BiomartGeneRegionTrack()}: Defunct constructor function.
 
 }}
-\section{Objects from the class}{
-
-
-Objects can be created using the constructor function
-\code{BiomartGeneRegionTrack}.
-}
-
 \examples{
 \dontshow{
 ## Load some sample data
 data(bmTrack)
-}
-
-## Construct the object
-\donttest{
-# create biomaRt object first
-library(biomaRt)
-bm <- useEnsembl(
-    biomart = "ENSEMBL_MART_ENSEMBL",
-    dataset = "mmusculus_gene_ensembl"
-)
-# pass it to the `BiomartGeneRegionTrack`
-bmTrack <- BiomartGeneRegionTrack(
-    start = 26682683, end = 26711643,
-    chromosome = 7, biomart = bm
-)
 }
 
 \dontshow{
@@ -265,9 +129,6 @@ tags(bmTrack)
 bmTrack <- plotTracks(bmTrack)$foo
 coords(bmTrack)
 tags(bmTrack)
-}
-\references{
-EBI Biomart webservice at \url{https://www.biomart.org}.
 }
 \seealso{
 \link[=DisplayPars-class]{DisplayPars}

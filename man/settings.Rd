@@ -1498,9 +1498,6 @@ annotation objects of type 'utr3'.}
 \item{\code{utr5="#FFD58A"}:}{ Character or integer scalar.  Fill color for
 annotation objects of type 'utr5'.}
 
-\item{\code{verbose=FALSE}:}{ Logical scalar. Report data loading events
-from Biomart or retrieval from cache.}
-
 }
 
 \strong{\emph{Inherited from class \code{\link[=GeneRegionTrack-class]{GeneRegionTrack}}:}}

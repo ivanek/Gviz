@@ -1,3 +1,15 @@
+CHANGES IN VERSION 1.59.1
+-------------------------
+SIGNIFICANT USER-VISIBLE CHANGES
+
+    o BiomartGeneRegionTrack() is defunct and Gviz no longer depends on
+      biomaRt, because Ensembl BioMart is being retired. Build a
+      GeneRegionTrack from a TxDb (e.g. txdbmaker::makeTxDbFromGFF() on an
+      Ensembl GTF file) or an EnsDb (e.g. from AnnotationHub) instead. The
+      BiomartGeneRegionTrack class is kept without its 'biomart' and
+      'filter' slots so that existing objects and the bundled example data
+      still load and plot.
+
 CHANGES IN VERSION 1.33.1
 -------------------------
 NEW FEATURES

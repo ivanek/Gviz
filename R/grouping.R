@@ -10,8 +10,7 @@
 #' information is usually passed on to the constructor function (for
 #' [`AnnotationTrack`][AnnotationTrack-class] via the `group` argument and for
 #' [`GeneRegionTrack`][GeneRegionTrack-class] objects via the `exon` argument)
-#' or automatically downloaded from an online annotation repository
-#' ([`BiomartGeneRegionTrack`][BiomartGeneRegionTrack-class]). Group membership
+#' or taken from the annotation source (e.g. a `TxDb` or `EnsDb`). Group membership
 #' is specified by a factor vector with as many items as there are annotation
 #' items in the track (i.e., the value of `length(track)`). Upon plotting, the
 #' grouped annotation features are displayed together and will not be separated
@@ -25,8 +24,6 @@
 #' @seealso
 #'
 #' [AnnotationTrack-class]
-#'
-#' [BiomartGeneRegionTrack-class]
 #'
 #' [GeneRegionTrack-class]
 NULL

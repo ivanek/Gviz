@@ -18,8 +18,6 @@
 ## quite significant and we can shave off 5 to 10 seconds here by caching sessions and associated information
 ## for a particular genome and chromosome.
 .ucscCache <- new.env()
-.ensemblCache <- new.env()
-.martCache <- new.env()
 
 ## rtracklayer's tableNames() (the REST-API-era replacement for the now
 ## defunct trackNames()) does not always return a simple named character
@@ -289,91 +287,11 @@
 
     return(list(availableGenomes = genomes, bands = bands))
 }
-.cacheMartData <- function(bmtrack, chromosome = NULL, staged = FALSE) {
-    uid <- .bmGuid(bmtrack)
-    req <- if (!is.null(bmtrack@start) && !is.null(bmtrack@end)) {
-        GRanges(
-            seqnames = chromosome[1],
-            IRanges(start = bmtrack@start, bmtrack@end)
-        )
-    } else {
-        NULL
-    }
-    if (is.null(chromosome) || is.null(.martCache[[uid]])) {
-        data <- .fetchBMData(bmtrack, chromosome, staged)
-        if (!is.null(req)) {
-            .martCache[[uid]] <- list(data = data, ranges = req)
-        } else {
-            req <- range(data)
-        }
-        if (length(data) && .dpOrDefault(bmtrack, "verbose", FALSE)) {
-            message(
-                "Loaded data from Biomart for region ",
-                paste(
-                    sprintf(
-                        "%s:%i-%i(%s)",
-                        seqnames(req),
-                        start(req),
-                        end(req),
-                        strand(req)
-                    ),
-                    collapse = " and "
-                )
-            )
-        }
-    } else {
-        rr <- .martCache[[uid]][["ranges"]]
-        dd <- .martCache[[uid]][["data"]]
-        if (!is.null(req) && suppressWarnings(req %within% rr)) {
-            genes <- unique(subsetByOverlaps(dd, req)$gene)
-            data <- dd[seqnames(dd) == chromosome[1] & dd$gene %in% genes]
-            if (.dpOrDefault(bmtrack, "verbose", FALSE)) {
-                message(sprintf(
-                    "Retrieved data from cache for region %s:%i-%i(%s)",
-                    chromosome,
-                    start(req),
-                    end(req),
-                    strand(req)
-                ))
-            }
-        } else {
-            data <- .fetchBMData(bmtrack, chromosome, staged)
-            if (is.null(req)) {
-                req <- range(data)
-            }
-            .martCache[[uid]][["data"]] <- suppressWarnings(c(
-                .martCache[[uid]][["data"]],
-                data[
-                    !(seqnames(data) == chromosome[1] & data$gene %in% dd$gene)
-                ]
-            ))
-            .martCache[[uid]][["ranges"]] <- suppressWarnings(union(rr, req))
-            if (length(req) && .dpOrDefault(bmtrack, "verbose", FALSE)) {
-                message(
-                    "Loaded data from Biomart for region ",
-                    paste(
-                        sprintf(
-                            "%s:%i-%i(%s)",
-                            seqnames(req),
-                            start(req),
-                            end(req),
-                            strand(req)
-                        ),
-                        collapse = " and "
-                    )
-                )
-            }
-        }
-    }
-    return(data)
-}
 
 ## empty the session cache
 #' @export
 clearSessionCache <- function() {
     assignInNamespace(".ucscCache", new.env(), ns = "Gviz")
-    assignInNamespace(".ensemblCache", new.env(), ns = "Gviz")
-    assignInNamespace(".martCache", new.env(), ns = "Gviz")
 }
 
 

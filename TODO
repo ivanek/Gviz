@@ -23,6 +23,5 @@ Clean the code
 Check conversion to hg38/mm39
    o convert the BAM files and all the data / extdata / images
    o check subset by coordinates (does it work?)
-   o biomart genome version
    o UCSC implementation
 
